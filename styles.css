@@ -1,0 +1,331 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #0f172a;
+  background-color: #f3f6f9;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+}
+
+/* Top Banner */
+.card-banner {
+  background: linear-gradient(160deg, #0f172a 0%, #111c33 58%, #0c2c38 100%);
+  color: #f8fafc;
+  padding: 28px 32px;
+}
+
+.card-banner h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* Card Body */
+.card-body {
+  padding: 28px 32px;
+}
+
+.required-note {
+  margin: 0 0 20px;
+  font-size: 13.5px;
+  color: #475569;
+}
+
+.required {
+  color: #dc2626;
+}
+
+/* Form Fields */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.form-group.focused label {
+  color: #1e3a8a;
+}
+
+.form-group.invalid label {
+  color: #dc2626;
+}
+
+.form-group input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 14.5px;
+  color: #0f172a;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.form-group.focused input {
+  background: #ffffff;
+  border-color: #1e3a8a;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+}
+
+.form-group.valid input {
+  background: #ffffff;
+  border-color: #059669;
+}
+
+.form-group.invalid input {
+  background: #fffafa;
+  border-color: #dc2626;
+}
+
+/* Password Toggle */
+.password-box {
+  position: relative;
+}
+
+.password-box input {
+  padding-right: 64px;
+}
+
+.toggle-btn {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+}
+
+.toggle-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* Focus Hint & Error Message */
+.hint {
+  display: none;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.form-group.focused:not(.invalid) .hint {
+  display: block;
+}
+
+.error {
+  display: none;
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #dc2626;
+}
+
+.form-group.invalid .error {
+  display: block;
+}
+
+/* Password Strength & Checklist */
+.strength-box {
+  margin-top: 8px;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.strength-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.strength-bars {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.strength-bars span {
+  height: 5px;
+  border-radius: 99px;
+  background: #dbe3ec;
+}
+
+.strength-bars[data-level="1"] span:nth-child(-n + 1) {
+  background: #dc2626;
+}
+
+.strength-bars[data-level="2"] span:nth-child(-n + 2) {
+  background: #f59e0b;
+}
+
+.strength-bars[data-level="3"] span:nth-child(-n + 3) {
+  background: #0284c7;
+}
+
+.strength-bars[data-level="4"] span:nth-child(-n + 4) {
+  background: #059669;
+}
+
+.strength-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.password-rules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 12px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.password-rules li::before {
+  content: "• ";
+}
+
+.password-rules li.met {
+  color: #059669;
+  font-weight: 500;
+}
+
+.password-rules li.met::before {
+  content: "✓ ";
+}
+
+/* Buttons */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.btn-primary {
+  flex: 1;
+  background: #1e3a8a;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #172554;
+}
+
+.btn-clear {
+  background: transparent;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.btn-clear:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* Confirmation View */
+.confirmation {
+  text-align: center;
+  padding: 24px 0;
+}
+
+.confirmation[hidden] {
+  display: none;
+}
+
+.success-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #ecfdf5;
+  border: 2px solid #a7f3d0;
+  color: #059669;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 52px;
+}
+
+.confirmation h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.confirmation-msg {
+  margin: 0;
+  color: #475569;
+}
+
+/* Mobile Layout */
+@media (max-width: 520px) {
+  .card-banner,
+  .card-body {
+    padding: 22px 20px;
+  }
+
+  .password-rules {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    flex: none;
+  }
+}

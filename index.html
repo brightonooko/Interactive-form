@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Form — Create Your Account</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="container">
+    <section class="form-card">
+      <header class="card-banner">
+        <h1>Create your account</h1>
+      </header>
+
+      <div class="card-body">
+        <!-- Registration Form -->
+        <div id="formContainer">
+          <p class="required-note">Fields marked with <span class="required">*</span> are required.</p>
+
+          <form id="registrationForm" novalidate autocomplete="off">
+            <!-- Full Name -->
+            <div class="form-group">
+              <label for="fullName">Full Name <span class="required">*</span></label>
+              <input type="text" id="fullName" name="fullName" placeholder="e.g., Jordan Alvarez" autocomplete="off" />
+              <small class="hint">Use letters, spaces, hyphens, or apostrophes.</small>
+              <small class="error" id="fullNameError"></small>
+            </div>
+
+            <!-- Email Address -->
+            <div class="form-group">
+              <label for="email">Email Address <span class="required">*</span></label>
+              <input type="text" id="email" name="email" placeholder="name@example.com" inputmode="email"
+                autocomplete="off" />
+              <small class="hint">Enter a valid email like alex@company.com.</small>
+              <small class="error" id="emailError"></small>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="form-group">
+              <label for="phone">Phone Number <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="+36 20 123 4567" inputmode="tel"
+                autocomplete="off" />
+              <small class="hint">Include 10–15 digits. Spaces, dashes, parentheses, and + are allowed.</small>
+              <small class="error" id="phoneError"></small>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <label for="password">Password <span class="required">*</span></label>
+              <div class="password-box">
+                <input type="password" id="password" name="password" placeholder="Create a strong password"
+                  autocomplete="off" />
+                <button type="button" class="toggle-btn" data-target="password">Show</button>
+              </div>
+
+              <div class="strength-box">
+                <div class="strength-header">
+                  <div class="strength-bars" id="strengthBars" data-level="0">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <span class="strength-text" id="strengthText">Strength: Not set</span>
+                </div>
+                <ul class="password-rules">
+                  <li data-rule="length">At least 8 characters</li>
+                  <li data-rule="uppercase">One uppercase letter</li>
+                  <li data-rule="lowercase">One lowercase letter</li>
+                  <li data-rule="number">One number</li>
+                  <li data-rule="special">One special character</li>
+                </ul>
+              </div>
+              <small class="error" id="passwordError"></small>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+              <div class="password-box">
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password"
+                  autocomplete="off" />
+                <button type="button" class="toggle-btn" data-target="confirmPassword">Show</button>
+              </div>
+              <small class="hint">Confirm your password</small>
+              <small class="error" id="confirmPasswordError"></small>
+            </div>
+
+            <!-- Buttons -->
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Create Account</button>
+              <button type="button" class="btn btn-clear" id="clearBtn">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Confirmation View -->
+        <div id="confirmationView" class="confirmation" hidden>
+          <div class="success-icon">✓</div>
+          <h2>Registration Confirmed</h2>
+          <p class="confirmation-msg">submitted successfully!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
